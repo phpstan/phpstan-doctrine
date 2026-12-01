@@ -509,8 +509,7 @@ class QueryResultTypeWalker extends SqlWalker
 			case $function instanceof AST\Functions\CurrentTimestampFunction:
 				return $this->marshalType(new StringType());
 
-			case $function instanceof AST\Functions\DateAddFunction:
-			case $function instanceof AST\Functions\DateSubFunction:
+			case $function instanceof AST\Functions\DateAddFunction: // also DateSubFunction, which extends it
 				$dateExprType = $this->unmarshalType($function->firstDateExpression->dispatch($this));
 				$intervalExprType = $this->unmarshalType($function->intervalExpression->dispatch($this));
 
