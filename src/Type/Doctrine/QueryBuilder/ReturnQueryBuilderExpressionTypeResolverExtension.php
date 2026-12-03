@@ -41,7 +41,7 @@ class ReturnQueryBuilderExpressionTypeResolverExtension implements ExpressionTyp
 			return null;
 		}
 
-		if ($expr->isFirstClassCallable()) {
+		if ($expr->isPartialFunctionApplication()) {
 			return null;
 		}
 
