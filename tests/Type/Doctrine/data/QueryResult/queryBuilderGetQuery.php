@@ -116,6 +116,24 @@ class QueryBuilderGetQuery
 		assertType('Doctrine\ORM\Query<null, array{intColumn: int}>|Doctrine\ORM\Query<null, array{intColumn: int, stringNullColumn: string|null}>', $query);
 	}
 
+	/**
+	 * @param list<int> $ids
+	 */
+	public function testQueryBuilderModifiedInLoop(EntityManagerInterface $em, array $ids): void
+	{
+		$qb = $em->createQueryBuilder()
+			->select('m')
+			->from(Many::class, 'm');
+		foreach ($ids as $id) {
+			$qb->andWhere('m.intColumn = :id')
+				->setParameter('id', $id);
+		}
+
+		// the builder from before the loop and the one with the andWhere() applied
+		assertType('Doctrine\ORM\QueryBuilder#1|Doctrine\ORM\QueryBuilder#2', $qb);
+		assertType('Doctrine\ORM\Query<null, QueryResult\Entities\Many>#1|Doctrine\ORM\Query<null, QueryResult\Entities\Many>#2', $qb->getQuery());
+	}
+
 	public function testQueryResultTypeIsMixedWhenDQLIsNotKnown(QueryBuilder $builder): void
 	{
 		$query = $builder->getQuery();
