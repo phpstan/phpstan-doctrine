@@ -36,6 +36,10 @@ parameters:
 
 	ignoreErrors:
 		-
+			message: '#^Attribute class PHPUnit\\Framework\\Attributes\\RequiresPhp does not exist\.$#'
+			identifier: attribute.notFound
+			reportUnmatched: false
+		-
 			message: '~^Variable method call on Doctrine\\ORM\\QueryBuilder~'
 			path: src/Type/Doctrine/QueryBuilder/QueryBuilderGetQueryDynamicReturnTypeExtension.php
 		-
