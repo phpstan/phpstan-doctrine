@@ -1,3 +1,4 @@
 {
-	"scanPaths": ["src", "tests"]
+	"scanPaths": ["src", "tests"],
+	"excludePaths": ["tests/Type/Doctrine/data/QueryResult/queryBuilderExpressionTypeResolverPartialFunctionApplication.php"]
 }

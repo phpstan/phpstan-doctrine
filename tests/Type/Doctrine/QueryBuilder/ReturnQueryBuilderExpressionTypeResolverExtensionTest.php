@@ -27,6 +27,9 @@ class ReturnQueryBuilderExpressionTypeResolverExtensionTest extends TypeInferenc
 		$this->assertFileAsserts($assertType, $file, ...$args);
 	}
 
+	/**
+	 * @requires PHP >= 8.6.0
+	 */
 	#[RequiresPhp('>= 8.6.0')]
 	public function testPartialFunctionApplication(): void
 	{
