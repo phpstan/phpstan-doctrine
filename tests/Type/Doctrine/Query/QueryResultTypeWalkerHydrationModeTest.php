@@ -57,7 +57,7 @@ final class QueryResultTypeWalkerHydrationModeTest extends PHPStanTestCase
 		}
 
 		$schemaTool = new SchemaTool($entityManager);
-		$classes = $entityManager->getMetadataFactory()->getAllMetadata();
+		$classes = [$entityManager->getClassMetadata(Simple::class)];
 		$schemaTool->dropSchema($classes);
 		$schemaTool->createSchema($classes);
 

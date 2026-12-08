@@ -5,15 +5,13 @@ namespace PHPStan\Type\Doctrine\QueryBuilder;
 use PhpParser\Node\Expr\MethodCall;
 use PHPStan\Type\ObjectType;
 use PHPStan\Type\Type;
-use function md5;
-use function substr;
-use function uniqid;
+use function spl_object_id;
 
 /** @api */
 abstract class QueryBuilderType extends ObjectType
 {
 
-	/** @var array<string, MethodCall> */
+	/** @var array<int, MethodCall> */
 	private array $methodCalls = [];
 
 	final public function __construct(
@@ -25,7 +23,7 @@ abstract class QueryBuilderType extends ObjectType
 	}
 
 	/**
-	 * @return array<string, MethodCall>
+	 * @return array<int, MethodCall>
 	 */
 	public function getMethodCalls(): array
 	{
@@ -36,7 +34,10 @@ abstract class QueryBuilderType extends ObjectType
 	{
 		$object = new static($this->getClassName());
 		$object->methodCalls = $this->methodCalls;
-		$object->methodCalls[substr(md5(uniqid()), 0, 10)] = $methodCall;
+		// Keyed by the call node so that applying the same call to the same builder
+		// state (such as when a loop body is analysed again) yields an equal type.
+		// The type keeps the node alive, so its key cannot be reused by another node.
+		$object->methodCalls[spl_object_id($methodCall)] = $methodCall;
 
 		return $object;
 	}
