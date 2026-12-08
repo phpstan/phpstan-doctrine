@@ -147,7 +147,7 @@ jobs:
             update-packages: "composer update doctrine/dbal doctrine/orm nesbot/carbon carbonphp/carbon-doctrine-types --no-interaction --no-progress"
           - php-version: "8.6"
             dependencies: "lowest"
-            update-packages: "composer update doctrine/dbal doctrine/orm nesbot/carbon carbonphp/carbon-doctrine-types --no-interaction --no-progress"
+            update-packages: "composer update doctrine/dbal doctrine/orm nesbot/carbon carbonphp/carbon-doctrine-types doctrine/event-manager phpstan/phpstan phpunit/phpunit 'sebastian/*' --no-interaction --no-progress"
           - php-version: "8.3"
             dependencies: "highest"
             update-packages: |
