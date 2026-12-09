@@ -3,6 +3,7 @@
 namespace Doctrine\Common\Collections;
 
 /**
+ * @phpstan-phpdoc-additive
  * @template TKey of array-key
  * @template-covariant T
  */

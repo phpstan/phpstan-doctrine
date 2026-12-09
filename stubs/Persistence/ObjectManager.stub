@@ -6,6 +6,7 @@ interface ObjectManager
 {
 
 	/**
+	 * @phpstan-phpdoc-additive
 	 * @template T of object
 	 * @phpstan-param T $object
 	 * @phpstan-return T

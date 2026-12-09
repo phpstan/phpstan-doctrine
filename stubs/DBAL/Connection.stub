@@ -11,6 +11,7 @@ use Throwable;
 class Connection
 {
     /**
+     * @phpstan-phpdoc-additive
      * Prepares an SQL statement.
      *
      * @param __doctrine-literal-string $sql The SQL statement to prepare.
@@ -20,6 +21,7 @@ class Connection
     public function prepare(string $sql): Statement;
 
     /**
+     * @phpstan-phpdoc-additive
      * Executes an SQL statement with the given parameters and returns the number of affected rows.
      *
      * Could be used for:
@@ -42,6 +44,7 @@ class Connection
     public function executeStatement($sql, array $params = [], array $types = []);
 
     /**
+     * @phpstan-phpdoc-additive
      * Executes an, optionally parameterized, SQL query.
      *
      * If the query is parametrized, a prepared statement is used.
@@ -61,6 +64,7 @@ class Connection
     ): Result;
 
     /**
+     * @phpstan-phpdoc-additive
      * Executes a caching query.
      *
      * @param __doctrine-literal-string                                                       $sql    SQL query
@@ -73,6 +77,7 @@ class Connection
     public function executeCacheQuery($sql, $params, $types, QueryCacheProfile $qcp): Result;
 
     /**
+     * @phpstan-phpdoc-additive
      * @param-immediately-invoked-callable $func
      * @param Closure(static): T $func
      * @return T
@@ -84,6 +89,7 @@ class Connection
     public function transactional(Closure $func);
 
     /**
+     * @phpstan-phpdoc-additive
      * Executes an SQL DELETE statement on a table.
      *
      * Table expression and columns are not escaped and are not safe for user-input.
@@ -99,6 +105,7 @@ class Connection
     public function delete($table, array $criteria, array $types = []);
 
     /**
+     * @phpstan-phpdoc-additive
      * Executes an SQL UPDATE statement on a table.
      *
      * Table expression and columns are not escaped and are not safe for user-input.
@@ -115,6 +122,7 @@ class Connection
     public function update($table, array $data, array $criteria, array $types = []);
 
     /**
+     * @phpstan-phpdoc-additive
      * Inserts a table row with specified data.
      *
      * Table expression and columns are not escaped and are not safe for user-input.
@@ -130,6 +138,7 @@ class Connection
     public function insert($table, array $data, array $types = []);
 
     /**
+     * @phpstan-phpdoc-additive
      * @param list<mixed>|array<string, mixed> $params
      * @param array<int, int|string|Type|null>|array<string, int|string|Type|null> $types
      *
@@ -142,6 +151,7 @@ class Connection
     public function fetchAssociative(string $query, array $params = [], array $types = []);
 
     /**
+     * @phpstan-phpdoc-additive
      * @param list<mixed>|array<string, mixed> $params
      * @param array<int, int|string|Type|null>|array<string, int|string|Type|null> $types
      *
@@ -154,6 +164,7 @@ class Connection
     public function fetchNumeric(string $query, array $params = [], array $types = []);
 
     /**
+     * @phpstan-phpdoc-additive
      * @param list<mixed>|array<string, mixed> $params
      * @param array<int, int|string|Type|null>|array<string, int|string|Type|null> $types
      *
@@ -166,6 +177,7 @@ class Connection
     public function fetchOne(string $query, array $params = [], array $types = []);
 
     /**
+     * @phpstan-phpdoc-additive
      * @param list<mixed>|array<string, mixed> $params
      * @param array<int, int|string|Type|null>|array<string, int|string|Type|null> $types
      *
@@ -178,6 +190,7 @@ class Connection
     public function fetchAllNumeric(string $query, array $params = [], array $types = []);
 
     /**
+     * @phpstan-phpdoc-additive
      * @param list<mixed>|array<string, mixed> $params
      * @param array<int, int|string|Type|null>|array<string, int|string|Type|null> $types
      *
@@ -190,6 +203,7 @@ class Connection
     public function fetchAllAssociative(string $query, array $params = [], array $types = []);
 
     /**
+     * @phpstan-phpdoc-additive
      * @param list<mixed>|array<string, mixed> $params
      * @param array<int, int|string|Type|null>|array<string, int|string|Type|null> $types
      *
@@ -202,6 +216,7 @@ class Connection
     public function fetchAllKeyValue(string $query, array $params = [], array $types = []);
 
     /**
+     * @phpstan-phpdoc-additive
      * @param list<mixed>|array<string, mixed> $params
      * @param array<int, int|string|Type|null>|array<string, int|string|Type|null> $types
      *
@@ -214,6 +229,7 @@ class Connection
     public function fetchAllAssociativeIndexed(string $query, array $params = [], array $types = []);
 
     /**
+     * @phpstan-phpdoc-additive
      * @param list<mixed>|array<string, mixed> $params
      * @param array<int, int|string|Type|null>|array<string, int|string|Type|null> $types
      *

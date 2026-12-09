@@ -5,6 +5,7 @@ namespace Doctrine\Bundle\MongoDBBundle\Repository;
 use Doctrine\ODM\MongoDB\Repository\DocumentRepository;
 
 /**
+ * @phpstan-phpdoc-additive
  * @template T of object
  * @template-extends DocumentRepository<T>
  */

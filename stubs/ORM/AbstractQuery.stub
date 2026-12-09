@@ -7,6 +7,7 @@ use Doctrine\ORM\NonUniqueResultException;
 use Doctrine\ORM\NoResultException;
 
 /**
+ * @phpstan-phpdoc-additive
  * @template-covariant TKey The type of column used in indexBy
  * @template-covariant TResult The type of results returned by this query in HYDRATE_OBJECT mode
  */
@@ -16,6 +17,7 @@ abstract class AbstractQuery
     public const HYDRATE_OBJECT = 1;
 
 	/**
+	 * @phpstan-phpdoc-additive
 	 * @param ArrayCollection<array-key, mixed>|array<mixed> $parameters
 	 * @return static
 	 */
@@ -24,6 +26,7 @@ abstract class AbstractQuery
 	}
 
     /**
+     * @phpstan-phpdoc-additive
      * @phpstan-impure
      * @param string|AbstractQuery::HYDRATE_* $hydrationMode
      */
@@ -32,6 +35,7 @@ abstract class AbstractQuery
     }
 
     /**
+     * @phpstan-phpdoc-additive
      * @phpstan-impure
      * @return mixed[]
      */
@@ -40,6 +44,7 @@ abstract class AbstractQuery
     }
 
     /**
+     * @phpstan-phpdoc-additive
      * @phpstan-impure
      * @return mixed[]
      */
@@ -48,6 +53,7 @@ abstract class AbstractQuery
     }
 
     /**
+     * @phpstan-phpdoc-additive
      * @phpstan-impure
      * @return mixed[]
      */
@@ -56,6 +62,7 @@ abstract class AbstractQuery
     }
 
     /**
+     * @phpstan-phpdoc-additive
      * @phpstan-impure
      * @param string|AbstractQuery::HYDRATE_*|null $hydrationMode
      * @throws NonUniqueResultException
@@ -65,6 +72,7 @@ abstract class AbstractQuery
     }
 
     /**
+     * @phpstan-phpdoc-additive
      * @phpstan-impure
      * @param string|AbstractQuery::HYDRATE_*|null $hydrationMode
      * @throws NonUniqueResultException
@@ -75,6 +83,7 @@ abstract class AbstractQuery
     }
 
     /**
+     * @phpstan-phpdoc-additive
      * @phpstan-impure
      * @return bool|float|int|string|null
      * @throws NoResultException

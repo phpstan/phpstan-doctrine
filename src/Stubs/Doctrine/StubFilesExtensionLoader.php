@@ -35,18 +35,14 @@ class StubFilesExtensionLoader implements StubFilesExtension
 			$files[] = $stubsDir . '/ORM/Id/AbstractIdGenerator.stub';
 		}
 
-		if ($ormVersion !== null && version_compare($ormVersion, '3.7.0', '>=')) {
-			// Paginator is deprecated since doctrine/orm 3.7
-			$files[] = $stubsDir . '/ORM/Tools/Pagination/PaginatorOrm37.stub';
-		} else {
-			$files[] = $stubsDir . '/ORM/Tools/Pagination/Paginator.stub';
-		}
-
-		if ($ormVersion !== null && version_compare($ormVersion, '2.20.0', '>=')) {
-			$files[] = $stubsDir . '/EntityManagerInterface.stub';
-		} else {
+		$files[] = $stubsDir . '/EntityManagerInterface.stub';
+		if ($ormVersion === null || version_compare($ormVersion, '2.20.0', '<')) {
 			// getClassMetadata() has a conditional return type since doctrine/orm 2.20
 			$files[] = $stubsDir . '/EntityManagerInterfaceBeforeOrm220.stub';
+		}
+		if ($ormVersion === null || version_compare($ormVersion, '3.0.0', '<')) {
+			// doctrine/orm 2 declares wrapInTransaction() only with a non-generic @method tag
+			$files[] = $stubsDir . '/EntityManagerInterfaceOrm2.stub';
 		}
 
 		// doctrine/doctrine-bundle declares the generics of all its repository classes since 2.8.2,
@@ -66,27 +62,13 @@ class StubFilesExtensionLoader implements StubFilesExtension
 			$files[] = $stubsDir . '/ServiceDocumentRepository.stub';
 		}
 
-		// doctrine/persistence declares the method types of the ClassMetadata stub since 3.4.4 and 4.1.2,
-		// and since 4.2.0 also @method tags that its replacing class PHPDoc would drop
-		$persistenceVersion = $this->getInstalledVersion('doctrine/persistence');
-		if ($persistenceVersion !== null && version_compare($persistenceVersion, '4.2.0', '>=')) {
-			$files[] = $stubsDir . '/Persistence/Mapping/ClassMetadataPersistence42.stub';
-		} else {
-			$files[] = $stubsDir . '/Persistence/Mapping/ClassMetadata.stub';
-		}
-
 		$collectionsVersion = $this->getInstalledVersion('doctrine/collections');
 		if ($collectionsVersion !== null && strpos($collectionsVersion, '1.') === 0) {
 			$files[] = $stubsDir . '/Collections/ReadableCollection1.stub';
 			$files[] = $stubsDir . '/Collections/Collection1.stub';
 			$files[] = $stubsDir . '/Collections/Selectable1.stub';
 		} else {
-			if ($collectionsVersion !== null && version_compare($collectionsVersion, '3.0.0', '>=')) {
-				// ReadableCollection extends Selectable since doctrine/collections 3
-				$files[] = $stubsDir . '/Collections/ReadableCollection3.stub';
-			} else {
-				$files[] = $stubsDir . '/Collections/ReadableCollection.stub';
-			}
+			$files[] = $stubsDir . '/Collections/ReadableCollection.stub';
 			$files[] = $stubsDir . '/Collections/Collection.stub';
 			$files[] = $stubsDir . '/Collections/Selectable.stub';
 		}

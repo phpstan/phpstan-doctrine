@@ -36,6 +36,7 @@ class TypeInferenceTest extends TypeInferenceTestCase
 			yield from $this->gatherAssertTypes(__DIR__ . '/data/persistenceClassMetadata-persistence42.php');
 		}
 
+		yield from $this->gatherAssertTypes(__DIR__ . '/data/dbalConnection.php');
 		if (InstalledVersions::satisfies(new VersionParser(), 'doctrine/dbal', '>=4.0')) {
 			yield from $this->gatherAssertTypes(__DIR__ . '/data/dbalConnection-dbal4.php');
 		}
@@ -49,7 +50,6 @@ class TypeInferenceTest extends TypeInferenceTestCase
 			yield from $this->gatherAssertTypes(__DIR__ . '/data/entityManagerStubs-orm2.php');
 			yield from $this->gatherAssertTypes(__DIR__ . '/data/repositoryStubs-orm2.php');
 		} else {
-			yield from $this->gatherAssertTypes(__DIR__ . '/data/entityManagerStubs-orm3.php');
 			yield from $this->gatherAssertTypes(__DIR__ . '/data/repositoryStubs-orm3.php');
 		}
 

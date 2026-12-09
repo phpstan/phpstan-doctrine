@@ -9,13 +9,14 @@ use Doctrine\ORM\QueryBuilder;
 use IteratorAggregate;
 
 /**
+ * @phpstan-phpdoc-additive
  * @template-covariant T
- * @implements IteratorAggregate<array-key, T>
  */
 class Paginator implements Countable, IteratorAggregate
 {
 
 	/**
+	 * @phpstan-phpdoc-additive
 	 * @param Query<mixed, T>|QueryBuilder $query
 	 * @param bool $fetchJoinCollection
 	 */
@@ -24,6 +25,7 @@ class Paginator implements Countable, IteratorAggregate
 	}
 
 	/**
+	 * @phpstan-phpdoc-additive
 	 * @return ArrayIterator<array-key, covariant T>
 	 */
 	public function getIterator()

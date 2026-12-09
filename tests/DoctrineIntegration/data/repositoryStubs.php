@@ -3,6 +3,7 @@
 namespace RepositoryStubs;
 
 use Doctrine\Common\Collections\AbstractLazyCollection;
+use Doctrine\Common\Collections\Selectable;
 use Doctrine\ORM\EntityRepository;
 use Doctrine\Persistence\ManagerRegistry;
 use Doctrine\Persistence\ObjectManager;
@@ -86,4 +87,21 @@ class Bar
 		}
 	}
 
+}
+
+/**
+ * @param Selectable<int, object> $selectable
+ * @return ($selectable is Selectable<int, MyEntity> ? true : false)
+ */
+function isSelectableOfMyEntity(Selectable $selectable): bool
+{
+	return true;
+}
+
+/**
+ * @param EntityRepository<MyEntity> $repository
+ */
+function entityRepositoryIsSelectable(EntityRepository $repository): void
+{
+	assertType('true', isSelectableOfMyEntity($repository));
 }

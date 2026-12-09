@@ -8,6 +8,7 @@ class QueryBuilder
 {
 
 	/**
+	 * @phpstan-phpdoc-additive
 	 * @param \Doctrine\Common\Collections\ArrayCollection<array-key, mixed>|array<mixed> $parameters
 	 * @return static
 	 */
@@ -17,6 +18,7 @@ class QueryBuilder
 	}
 
 	/**
+	 * @phpstan-phpdoc-additive
 	 * @return Query<mixed>
 	 */
 	public function getQuery()
@@ -24,11 +26,10 @@ class QueryBuilder
 	}
 
 	/**
+	 * @phpstan-phpdoc-additive
 	 * @param string                                                                            $dqlPartName
 	 * @param __doctrine-literal-string|object|list<__doctrine-literal-string>|array{join: array<int|string, object>} $dqlPart
 	 * @param bool                                                                              $append
-	 *
-	 * @return $this
 	 */
 	public function add($dqlPartName, $dqlPart, $append = false)
 	{
@@ -36,10 +37,9 @@ class QueryBuilder
 	}
 
 	/**
+	 * @phpstan-phpdoc-additive
 	 * @param __doctrine-literal-string|null $delete
 	 * @param __doctrine-literal-string|null $alias
-	 *
-	 * @return $this
 	 */
 	public function delete($delete = null, $alias = null)
 	{
@@ -47,10 +47,9 @@ class QueryBuilder
 	}
 
 	/**
+	 * @phpstan-phpdoc-additive
 	 * @param __doctrine-literal-string|null $update
 	 * @param __doctrine-literal-string|null $alias
-	 *
-	 * @return $this
 	 */
 	public function update($update = null, $alias = null)
 	{
@@ -58,11 +57,10 @@ class QueryBuilder
 	}
 
 	/**
+	 * @phpstan-phpdoc-additive
 	 * @param __doctrine-literal-string|class-string $from
 	 * @param __doctrine-literal-string              $alias
 	 * @param __doctrine-literal-string|null         $indexBy
-	 *
-	 * @return $this
 	 */
 	public function from($from, $alias, $indexBy = null)
 	{
@@ -70,13 +68,12 @@ class QueryBuilder
 	}
 
 	/**
+	 * @phpstan-phpdoc-additive
 	 * @param __doctrine-literal-string|class-string                        $join
 	 * @param __doctrine-literal-string                                     $alias
 	 * @param Expr\Join::ON|Expr\Join::WITH|null                 $conditionType
 	 * @param __doctrine-literal-string|Expr\Comparison|Expr\Composite|Expr\Func|null $condition
 	 * @param __doctrine-literal-string|null                                $indexBy
-	 *
-	 * @return $this
 	 */
 	public function innerJoin($join, $alias, $conditionType = null, $condition = null, $indexBy = null)
 	{
@@ -84,13 +81,12 @@ class QueryBuilder
 	}
 
 	/**
+	 * @phpstan-phpdoc-additive
 	 * @param __doctrine-literal-string|class-string                        $join
 	 * @param __doctrine-literal-string                                     $alias
 	 * @param Expr\Join::ON|Expr\Join::WITH|null                 $conditionType
 	 * @param __doctrine-literal-string|Expr\Comparison|Expr\Composite|Expr\Func|null $condition
 	 * @param __doctrine-literal-string|null                                $indexBy
-	 *
-	 * @return $this
 	 */
 	public function leftJoin($join, $alias, $conditionType = null, $condition = null, $indexBy = null)
 	{
@@ -98,13 +94,12 @@ class QueryBuilder
 	}
 
 	/**
+	 * @phpstan-phpdoc-additive
 	 * @param __doctrine-literal-string|class-string                        $join
 	 * @param __doctrine-literal-string                                     $alias
 	 * @param Expr\Join::ON|Expr\Join::WITH|null                 $conditionType
 	 * @param __doctrine-literal-string|Expr\Comparison|Expr\Composite|Expr\Func|null $condition
 	 * @param __doctrine-literal-string|null                                $indexBy
-	 *
-	 * @return $this
 	 */
 	public function join($join, $alias, $conditionType = null, $condition = null, $indexBy = null)
 	{
@@ -112,6 +107,7 @@ class QueryBuilder
 	}
 
 	/**
+	 * @phpstan-phpdoc-additive
 	 * @return __doctrine-literal-string
 	 */
 	public function getRootAlias()
@@ -120,6 +116,7 @@ class QueryBuilder
 	}
 
 	/**
+	 * @phpstan-phpdoc-additive
 	 * @return list<__doctrine-literal-string>
 	 */
 	public function getRootAliases()
@@ -128,6 +125,7 @@ class QueryBuilder
 	}
 
 	/**
+	 * @phpstan-phpdoc-additive
 	 * @return list<__doctrine-literal-string>
 	 */
 	public function getAllAliases()
@@ -136,8 +134,8 @@ class QueryBuilder
 	}
 
 	/**
+	 * @phpstan-phpdoc-additive
 	 * @param __doctrine-literal-string|object|array<mixed> $predicates
-	 * @return $this
 	 */
 	public function where($predicates)
 	{
@@ -145,8 +143,8 @@ class QueryBuilder
 	}
 
 	/**
+	 * @phpstan-phpdoc-additive
 	 * @param __doctrine-literal-string|object|array<mixed> $predicates
-	 * @return $this
 	 */
 	public function andWhere($predicates)
 	{

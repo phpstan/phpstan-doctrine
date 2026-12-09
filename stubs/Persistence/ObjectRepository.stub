@@ -3,24 +3,25 @@
 namespace Doctrine\Persistence;
 
 /**
+ * @phpstan-phpdoc-additive
  * @template-covariant T of object
  */
 interface ObjectRepository
 {
 
 	/**
+	 * @phpstan-phpdoc-additive
 	 * @phpstan-return list<T>
 	 */
 	public function findAll();
 
 	/**
+	 * @phpstan-phpdoc-additive
 	 * @phpstan-param array<string, mixed> $criteria
 	 * @phpstan-param array<string, 'asc'|'desc'|'ASC'|'DESC'>|null $orderBy
 	 * @phpstan-param int|null $limit
 	 * @phpstan-param int|null $offset
 	 * @phpstan-return list<T>
-	 *
-	 * @throws \UnexpectedValueException
 	 */
 	public function findBy(array $criteria, ?array $orderBy = null, $limit = null, $offset = null);
 

@@ -6,28 +6,24 @@ use Doctrine\ORM\Id\AbstractIdGenerator;
 use Doctrine\Persistence\Mapping\ClassMetadata;
 
 /**
+ * @phpstan-phpdoc-additive
  * @template-covariant T of object
- * @template-implements ClassMetadata<T>
- * @phpstan-import-type AssociationMapping from \Doctrine\ORM\Mapping\ClassMetadata
- * @phpstan-import-type FieldMapping from \Doctrine\ORM\Mapping\ClassMetadata
- * @phpstan-import-type EmbeddedClassMapping from \Doctrine\ORM\Mapping\ClassMetadata
- * @phpstan-import-type JoinColumnData from \Doctrine\ORM\Mapping\ClassMetadata
- * @phpstan-import-type DiscriminatorColumnMapping from \Doctrine\ORM\Mapping\ClassMetadata
  */
 class ClassMetadataInfo implements ClassMetadata
 {
 
 	/**
+	 * @phpstan-phpdoc-additive
 	 * @var AbstractIdGenerator|null
 	 */
 	public $idGenerator;
 
-    /**
+	/**
+	 * @phpstan-phpdoc-additive
 	 * @return T
 	 */
 	public function newInstance()
 	{
-
 	}
 
 }

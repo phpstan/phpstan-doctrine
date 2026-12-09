@@ -1,0 +1,14 @@
+<?php
+
+namespace Doctrine\ORM;
+
+use Doctrine\Persistence\ObjectManager;
+
+/**
+ * @phpstan-phpdoc-additive
+ * @method T wrapInTransaction<T>(callable(EntityManagerInterface): T $func)
+ */
+interface EntityManagerInterface extends ObjectManager
+{
+
+}
