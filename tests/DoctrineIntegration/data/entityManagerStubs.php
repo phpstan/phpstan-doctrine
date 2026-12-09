@@ -16,12 +16,15 @@ class MyEntity
 class Foo
 {
 
-	public function wrapInTransaction(EntityManager $entityManager, EntityManagerDecorator $decorator): void
+	public function wrapInTransaction(EntityManager $entityManager, EntityManagerInterface $entityManagerInterface, EntityManagerDecorator $decorator): void
 	{
 		assertType('1', $entityManager->wrapInTransaction(static function (EntityManager $em): int {
 			return 1;
 		}));
 		assertType('1', $decorator->wrapInTransaction(static function (EntityManagerInterface $em): int {
+			return 1;
+		}));
+		assertType('1', $entityManagerInterface->wrapInTransaction(static function (EntityManagerInterface $em): int {
 			return 1;
 		}));
 	}

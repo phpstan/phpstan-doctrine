@@ -4,6 +4,7 @@ namespace Doctrine\Bundle\DoctrineBundle\Repository;
 use Doctrine\ORM\EntityRepository;
 
 /**
+ * @phpstan-phpdoc-additive
  * @template T of object
  * @template-extends LazyServiceEntityRepository<T>
  */
@@ -11,6 +12,7 @@ class ServiceEntityRepository extends LazyServiceEntityRepository {
 }
 
 /**
+ * @phpstan-phpdoc-additive
  * @template T of object
  * @template-extends EntityRepository<T>
  */

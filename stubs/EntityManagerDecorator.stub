@@ -8,25 +8,21 @@ class EntityManagerDecorator implements EntityManagerInterface
 {
 
 	/**
-	 * @template T of object
-	 * @phpstan-param class-string<T> $entityName
-	 * @phpstan-param mixed  $id
-	 * @phpstan-param integer|null $lockMode
-	 * @phpstan-param integer|null $lockVersion
-	 * @phpstan-return T|null
+	 * @phpstan-phpdoc-additive
 	 * @phpstan-impure
 	 */
-	public function find($entityName, $id, $lockMode = null, $lockVersion = null);
+	public function find($className, $id, $lockMode = null, $lockVersion = null);
 
 	/**
+	 * @phpstan-phpdoc-additive
 	 * @template T of object
 	 * @phpstan-param T $entity
-	 * @phpstan-param bool $deep
 	 * @phpstan-return T
 	 */
 	public function copy($entity, $deep = false);
 
 	/**
+	 * @phpstan-phpdoc-additive
 	 * @template T
 	 * @param-immediately-invoked-callable $func
 	 * @param callable(EntityManagerInterface): T $func
@@ -35,8 +31,9 @@ class EntityManagerDecorator implements EntityManagerInterface
 	public function wrapInTransaction(callable $func);
 
 	/**
-	 * @return bool
+	 * @phpstan-phpdoc-additive
 	 * @phpstan-impure
 	 */
 	public function isOpen();
+
 }

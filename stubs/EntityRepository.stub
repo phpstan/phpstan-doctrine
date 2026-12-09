@@ -2,27 +2,23 @@
 
 namespace Doctrine\ORM;
 
-use Doctrine\Common\Collections\Selectable;
 use Doctrine\Persistence\ObjectRepository;
 
 /**
+ * @phpstan-phpdoc-additive
  * @template T of object
- * @implements ObjectRepository<T>
  */
 class EntityRepository implements ObjectRepository
 {
 
 	/**
-	 * @phpstan-param mixed $id
-	 * @phpstan-param int|null $lockMode
-	 * @phpstan-param int|null $lockVersion
-	 * @phpstan-return T|null
+	 * @phpstan-phpdoc-additive
 	 * @phpstan-impure
 	 */
 	public function find($id, $lockMode = null, $lockVersion = null);
 
 	/**
-	 * @phpstan-return list<T>
+	 * @phpstan-phpdoc-additive
 	 * @phpstan-impure
 	 */
 	public function findAll();
@@ -46,18 +42,15 @@ class EntityRepository implements ObjectRepository
 	public function findOneBy(array $criteria, ?array $orderBy = null);
 
 	/**
+	 * @phpstan-phpdoc-additive
 	 * @param __doctrine-literal-string      $alias
 	 * @param __doctrine-literal-string|null $indexBy
-	 *
-	 * @return QueryBuilder
 	 */
 	public function createQueryBuilder($alias, $indexBy = null);
 
 	/**
-	 * @param array<string, mixed> $criteria
-	 *
+	 * @phpstan-phpdoc-additive
 	 * @return int<0, max>
-	 *
 	 * @phpstan-impure
 	 */
 	public function count(array $criteria);

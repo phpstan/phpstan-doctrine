@@ -42,11 +42,14 @@ class StubFilesExtensionLoader implements StubFilesExtension
 			$files[] = $stubsDir . '/ORM/Tools/Pagination/Paginator.stub';
 		}
 
-		if ($ormVersion !== null && version_compare($ormVersion, '2.20.0', '>=')) {
-			$files[] = $stubsDir . '/EntityManagerInterface.stub';
-		} else {
+		$files[] = $stubsDir . '/EntityManagerInterface.stub';
+		if ($ormVersion === null || version_compare($ormVersion, '2.20.0', '<')) {
 			// getClassMetadata() has a conditional return type since doctrine/orm 2.20
 			$files[] = $stubsDir . '/EntityManagerInterfaceBeforeOrm220.stub';
+		}
+		if ($ormVersion === null || version_compare($ormVersion, '3.0.0', '<')) {
+			// doctrine/orm 2 declares wrapInTransaction() only with a non-generic @method tag
+			$files[] = $stubsDir . '/EntityManagerInterfaceOrm2.stub';
 		}
 
 		// doctrine/doctrine-bundle declares the generics of all its repository classes since 2.8.2,
