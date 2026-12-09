@@ -24,6 +24,13 @@ class TypeInferenceTest extends TypeInferenceTestCase
 			yield from $this->gatherAssertTypes(__DIR__ . '/data/repositoryMatching-collection25.php');
 		}
 
+		if (InstalledVersions::satisfies(new VersionParser(), 'doctrine/collections', '>=2.0')) {
+			yield from $this->gatherAssertTypes(__DIR__ . '/data/collectionsSelectable.php');
+		}
+		if (InstalledVersions::satisfies(new VersionParser(), 'doctrine/collections', '>=3.0')) {
+			yield from $this->gatherAssertTypes(__DIR__ . '/data/readableCollectionMatching-collections3.php');
+		}
+
 		yield from $this->gatherAssertTypes(__DIR__ . '/data/ormClassMetadata.php');
 		if (!InstalledVersions::satisfies(new VersionParser(), 'doctrine/orm', '>=3.0')) {
 			yield from $this->gatherAssertTypes(__DIR__ . '/data/ormClassMetadata-orm2.php');

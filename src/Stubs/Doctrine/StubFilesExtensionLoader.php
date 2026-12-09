@@ -59,19 +59,20 @@ class StubFilesExtensionLoader implements StubFilesExtension
 			$files[] = $stubsDir . '/ServiceDocumentRepository.stub';
 		}
 
-		try {
-			$collectionVersion = class_exists(InstalledVersions::class)
-				? InstalledVersions::getVersion('doctrine/collections')
-				: null;
-		} catch (OutOfBoundsException $e) {
-			$collectionVersion = null;
-		}
-		if ($collectionVersion !== null && strpos($collectionVersion, '1.') === 0) {
+		$collectionsVersion = $this->getInstalledVersion('doctrine/collections');
+		if ($collectionsVersion !== null && strpos($collectionsVersion, '1.') === 0) {
 			$files[] = $stubsDir . '/Collections/ReadableCollection1.stub';
 			$files[] = $stubsDir . '/Collections/Collection1.stub';
+			$files[] = $stubsDir . '/Collections/Selectable1.stub';
 		} else {
-			$files[] = $stubsDir . '/Collections/ReadableCollection.stub';
+			if ($collectionsVersion !== null && version_compare($collectionsVersion, '3.0.0', '>=')) {
+				// ReadableCollection extends Selectable since doctrine/collections 3
+				$files[] = $stubsDir . '/Collections/ReadableCollection3.stub';
+			} else {
+				$files[] = $stubsDir . '/Collections/ReadableCollection.stub';
+			}
 			$files[] = $stubsDir . '/Collections/Collection.stub';
+			$files[] = $stubsDir . '/Collections/Selectable.stub';
 		}
 
 		return $files;

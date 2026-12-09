@@ -1,0 +1,12 @@
+<?php
+
+namespace Doctrine\Common\Collections;
+
+/**
+ * @template TKey of array-key
+ * @template T
+ */
+interface Selectable
+{
+
+}

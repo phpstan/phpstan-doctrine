@@ -32,7 +32,6 @@ parameters:
 		- stubs/RepositoryFactory.stub
 		- stubs/Collections/AbstractLazyCollection.stub
 		- stubs/Collections/ArrayCollection.stub
-		- stubs/Collections/Selectable.stub
 		- stubs/ORM/AbstractQuery.stub
 		- stubs/ORM/Exception/ORMException.stub
 		- stubs/ORM/NonUniqueResultException.stub
