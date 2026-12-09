@@ -25,7 +25,6 @@ parameters:
 		- stubs/EntityManagerDecorator.stub
 		- stubs/EntityManagerInterface.stub
 		- stubs/EntityRepository.stub
-		- stubs/MongoClassMetadataInfo.stub
 
 		- stubs/Persistence/ManagerRegistry.stub
 		- stubs/Persistence/ObjectManager.stub
@@ -59,7 +58,6 @@ parameters:
 		- stubs/ORM/Query/Expr/Join.stub
 		- stubs/ORM/Tools/Pagination/Paginator.stub
 		- stubs/Persistence/Mapping/ClassMetadata.stub
-		- stubs/ServiceDocumentRepository.stub
 
 parametersSchema:
 	doctrine: structure([

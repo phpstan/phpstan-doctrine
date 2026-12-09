@@ -32,6 +32,12 @@ class StubFilesExtensionLoader implements StubFilesExtension
 			$files[] = $stubsDir . '/ServiceEntityRepository.stub';
 		}
 
+		// doctrine/mongodb-odm-bundle declares the same generics since 4.4.0
+		$mongoDbBundleVersion = $this->getInstalledVersion('doctrine/mongodb-odm-bundle');
+		if ($mongoDbBundleVersion !== null && version_compare($mongoDbBundleVersion, '4.4.0', '<')) {
+			$files[] = $stubsDir . '/ServiceDocumentRepository.stub';
+		}
+
 		try {
 			$collectionVersion = class_exists(InstalledVersions::class)
 				? InstalledVersions::getVersion('doctrine/collections')
@@ -71,17 +77,22 @@ class StubFilesExtensionLoader implements StubFilesExtension
 
 	private function isInstalledVersion(string $package, int $majorVersion): bool
 	{
+		$installedVersion = $this->getInstalledVersion($package);
+
+		return $installedVersion !== null && strpos($installedVersion, $majorVersion . '.') === 0;
+	}
+
+	private function getInstalledVersion(string $package): ?string
+	{
 		if (!class_exists(InstalledVersions::class)) {
-			return false;
+			return null;
 		}
 
 		try {
-			$installedVersion = InstalledVersions::getVersion($package);
+			return InstalledVersions::getVersion($package);
 		} catch (OutOfBoundsException $e) {
-			return false;
+			return null;
 		}
-
-		return $installedVersion !== null && strpos($installedVersion, $majorVersion . '.') === 0;
 	}
 
 }
