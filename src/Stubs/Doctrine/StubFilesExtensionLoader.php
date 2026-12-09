@@ -59,6 +59,15 @@ class StubFilesExtensionLoader implements StubFilesExtension
 			$files[] = $stubsDir . '/ServiceDocumentRepository.stub';
 		}
 
+		// doctrine/persistence declares the method types of the ClassMetadata stub since 3.4.4 and 4.1.2,
+		// and since 4.2.0 also @method tags that its replacing class PHPDoc would drop
+		$persistenceVersion = $this->getInstalledVersion('doctrine/persistence');
+		if ($persistenceVersion !== null && version_compare($persistenceVersion, '4.2.0', '>=')) {
+			$files[] = $stubsDir . '/Persistence/Mapping/ClassMetadataPersistence42.stub';
+		} else {
+			$files[] = $stubsDir . '/Persistence/Mapping/ClassMetadata.stub';
+		}
+
 		$collectionsVersion = $this->getInstalledVersion('doctrine/collections');
 		if ($collectionsVersion !== null && strpos($collectionsVersion, '1.') === 0) {
 			$files[] = $stubsDir . '/Collections/ReadableCollection1.stub';

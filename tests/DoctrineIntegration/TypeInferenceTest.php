@@ -31,6 +31,11 @@ class TypeInferenceTest extends TypeInferenceTestCase
 			yield from $this->gatherAssertTypes(__DIR__ . '/data/readableCollectionMatching-collections3.php');
 		}
 
+		yield from $this->gatherAssertTypes(__DIR__ . '/data/persistenceClassMetadata.php');
+		if (InstalledVersions::satisfies(new VersionParser(), 'doctrine/persistence', '>=4.2')) {
+			yield from $this->gatherAssertTypes(__DIR__ . '/data/persistenceClassMetadata-persistence42.php');
+		}
+
 		if (InstalledVersions::satisfies(new VersionParser(), 'doctrine/dbal', '>=4.0')) {
 			yield from $this->gatherAssertTypes(__DIR__ . '/data/dbalConnection-dbal4.php');
 		}
