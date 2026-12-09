@@ -5,16 +5,19 @@ namespace Doctrine\Persistence\Mapping;
 use ReflectionClass;
 
 /**
+ * @phpstan-phpdoc-additive
  * @template-covariant T of object
  */
 interface ClassMetadata
 {
     /**
+     * @phpstan-phpdoc-additive
      * @return ReflectionClass<covariant T>
      */
     public function getReflectionClass();
 
     /**
+     * @phpstan-phpdoc-additive
      * @return list<string>
      */
     public function getIdentifier();

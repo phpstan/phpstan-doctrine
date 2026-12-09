@@ -27,6 +27,7 @@ parameters:
 
 		- stubs/Persistence/ObjectManager.stub
 		- stubs/Persistence/ObjectRepository.stub
+		- stubs/Persistence/Mapping/ClassMetadata.stub
 		- stubs/Collections/ArrayCollection.stub
 		- stubs/ORM/AbstractQuery.stub
 		- stubs/ORM/Exception/ORMException.stub
