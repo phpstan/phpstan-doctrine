@@ -26,6 +26,22 @@ class StubFilesExtensionLoader implements StubFilesExtension
 			$files[] = $stubsDir . '/DBAL/Connection.stub';
 		}
 
+		$ormVersion = $this->getInstalledVersion('doctrine/orm');
+		if ($ormVersion === null || version_compare($ormVersion, '3.0.0', '<')) {
+			// doctrine/orm 3 declares the generics and type aliases of ClassMetadata itself
+			// and no longer has ClassMetadataInfo
+			$files[] = $stubsDir . '/ORM/Mapping/ClassMetadata.stub';
+			$files[] = $stubsDir . '/ORM/Mapping/ClassMetadataInfo.stub';
+			$files[] = $stubsDir . '/ORM/Id/AbstractIdGenerator.stub';
+		}
+
+		if ($ormVersion !== null && version_compare($ormVersion, '2.20.0', '>=')) {
+			$files[] = $stubsDir . '/EntityManagerInterface.stub';
+		} else {
+			// getClassMetadata() has a conditional return type since doctrine/orm 2.20
+			$files[] = $stubsDir . '/EntityManagerInterfaceBeforeOrm220.stub';
+		}
+
 		if ($this->hasLazyServiceEntityRepository()) {
 			$files[] = $stubsDir . '/LazyServiceEntityRepository.stub';
 		} else {

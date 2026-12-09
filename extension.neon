@@ -23,7 +23,6 @@ parameters:
 		- stubs/DocumentRepository.stub
 		- stubs/EntityManager.stub
 		- stubs/EntityManagerDecorator.stub
-		- stubs/EntityManagerInterface.stub
 		- stubs/EntityRepository.stub
 
 		- stubs/Persistence/ManagerRegistry.stub
@@ -36,15 +35,6 @@ parameters:
 		- stubs/Collections/Selectable.stub
 		- stubs/ORM/AbstractQuery.stub
 		- stubs/ORM/Exception/ORMException.stub
-		- stubs/ORM/Id/AbstractIdGenerator.stub
-		- stubs/ORM/Mapping/ClassMetadata.stub
-		- stubs/ORM/Mapping/ClassMetadataInfo.stub
-		- stubs/ORM/Mapping/ManyToManyInverseSideMapping.stub
-		- stubs/ORM/Mapping/ManyToManyOwningSideMapping.stub
-		- stubs/ORM/Mapping/ManyToOneAssociationMapping.stub
-		- stubs/ORM/Mapping/OneToManyAssociationMapping.stub
-		- stubs/ORM/Mapping/OneToOneInverseSideMapping.stub
-		- stubs/ORM/Mapping/OneToOneOwningSideMapping.stub
 		- stubs/ORM/NonUniqueResultException.stub
 		- stubs/ORM/NoResultException.stub
 		- stubs/ORM/ORMException.stub

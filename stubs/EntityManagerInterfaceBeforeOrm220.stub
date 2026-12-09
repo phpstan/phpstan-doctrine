@@ -1,0 +1,85 @@
+<?php
+
+namespace Doctrine\ORM;
+
+use Doctrine\ORM\EntityRepository;
+use Doctrine\ORM\Exception\ORMException;
+use Doctrine\ORM\Mapping\ClassMetadata;
+use Doctrine\Persistence\ObjectManager;
+
+interface EntityManagerInterface extends ObjectManager
+{
+
+	/**
+	 * @template T of object
+	 * @phpstan-param class-string<T> $className
+	 * @phpstan-param mixed  $id
+	 * @phpstan-return T|null
+	 * @phpstan-impure
+	 */
+	public function find($className, $id);
+
+	/**
+	 * @template T of object
+	 * @phpstan-param T $object
+	 * @phpstan-return T
+	 */
+	public function merge($object);
+
+	/**
+	 * @template T of object
+	 * @phpstan-param class-string<T> $className
+	 * @phpstan-return EntityRepository<T>
+	 */
+	public function getRepository($className);
+
+	/**
+	 * @template T of object
+	 * @phpstan-param class-string<T> $entityName
+	 * @phpstan-param mixed $id
+	 * @phpstan-return T|null
+	 *
+	 * @throws ORMException
+	 */
+	public function getReference($entityName, $id);
+
+	/**
+	 * @template T of object
+	 * @phpstan-param class-string<T> $entityName
+	 * @phpstan-param mixed $identifier
+	 *
+	 * @phpstan-return T|null
+	 */
+	public function getPartialReference($entityName, $identifier);
+
+	/**
+	 * @template T of object
+	 * @phpstan-param T $entity
+	 * @phpstan-param bool $deep
+	 * @phpstan-return T
+	 * @deprecated 2.7 This method is being removed from the ORM and won't have any replacement
+	 */
+	public function copy($entity, $deep = false);
+
+	/**
+	 * @template T of object
+	 * @param string|class-string<T> $className
+	 * @return ($className is class-string<T> ? ClassMetadata<T> : ClassMetadata<object>)
+	 */
+	public function getClassMetadata($className);
+
+	/**
+	 * @param-immediately-invoked-callable $func
+	 * @param callable(self): T $func
+	 * @return T
+	 *
+	 * @template T
+	 */
+	public function wrapInTransaction(callable $func);
+
+	/**
+	 * @return bool
+	 * @phpstan-impure
+	 */
+	public function isOpen();
+}

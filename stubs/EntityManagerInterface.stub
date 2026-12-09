@@ -4,7 +4,6 @@ namespace Doctrine\ORM;
 
 use Doctrine\ORM\EntityRepository;
 use Doctrine\ORM\Exception\ORMException;
-use Doctrine\ORM\Mapping\ClassMetadata;
 use Doctrine\Persistence\ObjectManager;
 
 interface EntityManagerInterface extends ObjectManager
@@ -60,14 +59,6 @@ interface EntityManagerInterface extends ObjectManager
 	 * @deprecated 2.7 This method is being removed from the ORM and won't have any replacement
 	 */
 	public function copy($entity, $deep = false);
-
-	/**
-	 * @template T of object
-	 * @phpstan-param class-string<T> $className
-	 *
-	 * @phpstan-return ClassMetadata<T>
-	 */
-	public function getClassMetadata($className);
 
 	/**
 	 * @param-immediately-invoked-callable $func
