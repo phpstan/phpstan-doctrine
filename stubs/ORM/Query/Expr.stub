@@ -6,6 +6,7 @@ class Expr
 {
 
 	/**
+	 * @phpstan-phpdoc-additive
 	 * @param string $x
 	 * @return ($x is literal-string ? literal-string&non-empty-string : string)
 	 */
@@ -14,6 +15,7 @@ class Expr
 	}
 
 	/**
+	 * @phpstan-phpdoc-additive
 	 * @param string $x
 	 * @return ($x is literal-string ? literal-string&non-empty-string : string)
 	 */
@@ -22,6 +24,7 @@ class Expr
 	}
 
 	/**
+	 * @phpstan-phpdoc-additive
 	 * @param string $val
 	 * @param int|string $x
 	 * @param int|string $y
@@ -32,6 +35,7 @@ class Expr
 	}
 
 	/**
+	 * @phpstan-phpdoc-additive
 	 * @template T of string
 	 * @param T ...$x
 	 * @return (T is literal-string ? literal-string : string)
