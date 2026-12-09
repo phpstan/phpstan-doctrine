@@ -42,10 +42,15 @@ class StubFilesExtensionLoader implements StubFilesExtension
 			$files[] = $stubsDir . '/EntityManagerInterfaceBeforeOrm220.stub';
 		}
 
-		if ($this->hasLazyServiceEntityRepository()) {
-			$files[] = $stubsDir . '/LazyServiceEntityRepository.stub';
-		} else {
-			$files[] = $stubsDir . '/ServiceEntityRepository.stub';
+		// doctrine/doctrine-bundle declares the generics of all its repository classes since 2.8.2,
+		// and on doctrine/orm 3 its ServiceEntityRepository no longer extends LazyServiceEntityRepository
+		$doctrineBundleVersion = $this->getInstalledVersion('doctrine/doctrine-bundle');
+		if ($doctrineBundleVersion !== null) {
+			if (version_compare($doctrineBundleVersion, '2.8.1', '<')) {
+				$files[] = $stubsDir . '/ServiceEntityRepository.stub';
+			} elseif (version_compare($doctrineBundleVersion, '2.8.2', '<')) {
+				$files[] = $stubsDir . '/LazyServiceEntityRepository.stub';
+			}
 		}
 
 		// doctrine/mongodb-odm-bundle declares the same generics since 4.4.0
@@ -70,25 +75,6 @@ class StubFilesExtensionLoader implements StubFilesExtension
 		}
 
 		return $files;
-	}
-
-	private function hasLazyServiceEntityRepository(): bool
-	{
-		if (!class_exists(InstalledVersions::class)) {
-			return false;
-		}
-
-		try {
-			$bundleVersion = InstalledVersions::getVersion('doctrine/doctrine-bundle');
-		} catch (OutOfBoundsException $e) {
-			return false;
-		}
-
-		if ($bundleVersion === null) {
-			return false;
-		}
-
-		return version_compare($bundleVersion, '2.8.1', '>=') && version_compare($bundleVersion, '3.0.0', '<');
 	}
 
 	private function isInstalledVersion(string $package, int $majorVersion): bool

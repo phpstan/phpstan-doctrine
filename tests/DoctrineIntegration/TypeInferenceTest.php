@@ -33,6 +33,14 @@ class TypeInferenceTest extends TypeInferenceTestCase
 			yield from $this->gatherAssertTypes(__DIR__ . '/data/odmStubs.php');
 		}
 
+		if (InstalledVersions::isInstalled('doctrine/doctrine-bundle')) {
+			yield from $this->gatherAssertTypes(__DIR__ . '/data/serviceEntityRepository.php');
+		}
+
+		if (InstalledVersions::isInstalled('doctrine/mongodb-odm-bundle')) {
+			yield from $this->gatherAssertTypes(__DIR__ . '/data/serviceDocumentRepository.php');
+		}
+
 		if (!InstalledVersions::satisfies(new VersionParser(), 'doctrine/orm', '>=3.8')) {
 			return;
 		}
