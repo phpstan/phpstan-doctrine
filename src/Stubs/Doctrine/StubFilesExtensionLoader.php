@@ -35,6 +35,13 @@ class StubFilesExtensionLoader implements StubFilesExtension
 			$files[] = $stubsDir . '/ORM/Id/AbstractIdGenerator.stub';
 		}
 
+		if ($ormVersion !== null && version_compare($ormVersion, '3.7.0', '>=')) {
+			// Paginator is deprecated since doctrine/orm 3.7
+			$files[] = $stubsDir . '/ORM/Tools/Pagination/PaginatorOrm37.stub';
+		} else {
+			$files[] = $stubsDir . '/ORM/Tools/Pagination/Paginator.stub';
+		}
+
 		if ($ormVersion !== null && version_compare($ormVersion, '2.20.0', '>=')) {
 			$files[] = $stubsDir . '/EntityManagerInterface.stub';
 		} else {
