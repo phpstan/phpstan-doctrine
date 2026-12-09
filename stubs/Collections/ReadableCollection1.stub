@@ -15,6 +15,7 @@ interface ReadableCollection extends Countable, IteratorAggregate
 {
 
     /**
+     * @phpstan-phpdoc-additive
      * @param-immediately-invoked-callable $p
      *
      * @param Closure(TKey, T):bool $p
@@ -24,6 +25,7 @@ interface ReadableCollection extends Countable, IteratorAggregate
     public function exists(Closure $p);
 
     /**
+     * @phpstan-phpdoc-additive
      * @param-immediately-invoked-callable $p
      *
      * @param Closure(T, TKey):bool $p
@@ -33,6 +35,7 @@ interface ReadableCollection extends Countable, IteratorAggregate
     public function filter(Closure $p);
 
     /**
+     * @phpstan-phpdoc-additive
      * @param-immediately-invoked-callable $func
      *
      * @param Closure(T):U $func
@@ -44,6 +47,7 @@ interface ReadableCollection extends Countable, IteratorAggregate
     public function map(Closure $func);
 
     /**
+     * @phpstan-phpdoc-additive
      * @param-immediately-invoked-callable $p
      *
      * @param Closure(TKey, T):bool $p
@@ -53,6 +57,7 @@ interface ReadableCollection extends Countable, IteratorAggregate
     public function partition(Closure $p);
 
     /**
+     * @phpstan-phpdoc-additive
      * @param-immediately-invoked-callable $p
      *
      * @param Closure(TKey, T):bool $p

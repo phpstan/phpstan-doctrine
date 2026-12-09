@@ -18,6 +18,7 @@ interface Collection extends Countable, IteratorAggregate, ArrayAccess, Readable
 {
 
     /**
+     * @phpstan-phpdoc-additive
      * @phpstan-impure
      *
      * @param T $element
@@ -27,6 +28,7 @@ interface Collection extends Countable, IteratorAggregate, ArrayAccess, Readable
     public function add($element) {}
 
     /**
+     * @phpstan-phpdoc-additive
      * @phpstan-impure
      *
      * @param TKey $key
@@ -36,6 +38,7 @@ interface Collection extends Countable, IteratorAggregate, ArrayAccess, Readable
     public function remove($key) {}
 
     /**
+     * @phpstan-phpdoc-additive
      * @phpstan-impure
      *
      * @param T $element
@@ -45,6 +48,7 @@ interface Collection extends Countable, IteratorAggregate, ArrayAccess, Readable
     public function removeElement($element) {}
 
     /**
+     * @phpstan-phpdoc-additive
      * @param-immediately-invoked-callable $p
      *
      * @param Closure(T, TKey):bool $p
@@ -54,6 +58,7 @@ interface Collection extends Countable, IteratorAggregate, ArrayAccess, Readable
     public function filter(Closure $p);
 
     /**
+     * @phpstan-phpdoc-additive
      * @param-immediately-invoked-callable $func
      *
      * @param Closure(T):U $func
@@ -65,6 +70,7 @@ interface Collection extends Countable, IteratorAggregate, ArrayAccess, Readable
     public function map(Closure $func);
 
     /**
+     * @phpstan-phpdoc-additive
      * @param-immediately-invoked-callable $p
      *
      * @param Closure(TKey, T):bool $p

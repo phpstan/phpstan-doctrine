@@ -5,16 +5,15 @@ namespace Doctrine\Common\Collections;
 use Closure;
 
 /**
+ * @phpstan-phpdoc-additive
  * @template TKey of array-key
  * @template T
- * @implements Collection<TKey,T>
- * @implements Selectable<TKey,T>
- * @phpstan-consistent-constructor
  */
 class ArrayCollection implements Collection, Selectable
 {
 
     /**
+     * @phpstan-phpdoc-additive
      * @param-immediately-invoked-callable $p
      *
      * @param Closure(T, TKey):bool $p
@@ -24,6 +23,7 @@ class ArrayCollection implements Collection, Selectable
     public function filter(Closure $p);
 
     /**
+     * @phpstan-phpdoc-additive
      * @param-immediately-invoked-callable $func
      *
      * @param Closure(T):U $func
@@ -35,6 +35,7 @@ class ArrayCollection implements Collection, Selectable
     public function map(Closure $func);
 
     /**
+     * @phpstan-phpdoc-additive
      * @param-immediately-invoked-callable $p
      *
      * @param Closure(TKey, T):bool $p
