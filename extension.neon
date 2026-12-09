@@ -36,6 +36,7 @@ parameters:
 		- stubs/ORM/Exception/ORMException.stub
 		- stubs/ORM/NonUniqueResultException.stub
 		- stubs/ORM/NoResultException.stub
+		- stubs/ORM/OptimisticLockException.stub
 		- stubs/ORM/ORMException.stub
 		- stubs/ORM/UnexpectedResultException.stub
 		- stubs/ORM/Query/Expr.stub
