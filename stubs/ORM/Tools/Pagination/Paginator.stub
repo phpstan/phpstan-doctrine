@@ -9,7 +9,7 @@ use Doctrine\ORM\QueryBuilder;
 use IteratorAggregate;
 
 /**
- * @template T
+ * @template-covariant T
  * @implements IteratorAggregate<array-key, T>
  */
 class Paginator implements Countable, IteratorAggregate
@@ -24,7 +24,7 @@ class Paginator implements Countable, IteratorAggregate
 	}
 
 	/**
-	 * @return ArrayIterator<array-key, T>
+	 * @return ArrayIterator<array-key, covariant T>
 	 */
 	public function getIterator()
 	{
