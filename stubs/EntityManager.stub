@@ -27,37 +27,9 @@ class EntityManager implements EntityManagerInterface
 	public function merge($entity);
 
 	/**
-	 * @template T of object
-	 * @phpstan-param class-string<T> $entityName
-	 * @phpstan-return EntityRepository<T>
-	 */
-	public function getRepository($entityName);
-
-	/**
-	 * @template T of object
-	 * @phpstan-param class-string<T> $entityName
-	 * @phpstan-param mixed $id
-	 * @phpstan-return T|null
-	 *
-	 * @throws ORMException
-	 */
-	public function getReference($entityName, $id);
-
-	/**
-	 * @template T of object
-	 * @phpstan-param class-string<T> $entityName
-	 * @phpstan-param mixed $identifier
-	 *
-	 * @phpstan-return T|null
-	 */
-	public function getPartialReference($entityName, $identifier);
-
-	/**
-	 * @template T of object
-	 * @phpstan-param T $entity
-	 * @phpstan-param bool $deep
-	 * @phpstan-return T
-	 * @deprecated 2.7 This method is being removed from the ORM and won't have any replacement
+	 * @param object $entity
+	 * @param bool $deep
+	 * @return never
 	 */
 	public function copy($entity, $deep = false);
 
@@ -65,10 +37,19 @@ class EntityManager implements EntityManagerInterface
      * @param object|object[]|null $entity
      * @return void
      *
+     * @throws OptimisticLockException
      * @throws ORMException
      * @throws \Doctrine\DBAL\Exception\UniqueConstraintViolationException
      */
     public function flush($entity = null);
+
+	/**
+	 * @template T
+	 * @param-immediately-invoked-callable $func
+	 * @param callable(self): T $func
+	 * @return T
+	 */
+	public function wrapInTransaction(callable $func);
 
 	/**
 	 * @return bool

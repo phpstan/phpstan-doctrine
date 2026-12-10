@@ -130,7 +130,7 @@ class QueryBuilder
 	/**
 	 * @return list<__doctrine-literal-string>
 	 */
-	public function getAllAlias()
+	public function getAllAliases()
 	{
 
 	}

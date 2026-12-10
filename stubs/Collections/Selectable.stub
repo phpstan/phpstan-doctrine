@@ -3,8 +3,8 @@
 namespace Doctrine\Common\Collections;
 
 /**
- * @template TKey
- * @template T
+ * @template TKey of array-key
+ * @template-covariant T
  */
 interface Selectable
 {

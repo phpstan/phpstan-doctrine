@@ -5,8 +5,8 @@ namespace Doctrine\Bundle\MongoDBBundle\Repository;
 use Doctrine\ODM\MongoDB\Repository\DocumentRepository;
 
 /**
- * @template TDocumentClass of object
- * @template-extends DocumentRepository<TDocumentClass>
+ * @template T of object
+ * @template-extends DocumentRepository<T>
  */
 class ServiceDocumentRepository extends DocumentRepository
 {
