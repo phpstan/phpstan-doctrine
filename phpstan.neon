@@ -85,6 +85,10 @@ parameters:
 
 services:
 	-
+		class: PHPStan\SortDirectionStubExtension
+		tags:
+			- phpstan.stubFilesExtension
+	-
 		class: PHPStan\BackedEnumStubExtension
 		tags:
 			- phpstan.stubFilesExtension
