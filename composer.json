@@ -55,6 +55,14 @@
 				"CVE-2026-88023": {
 					"apply": "block",
 					"reason": "mongodb/mongodb is a dev dependency for tests; all versions that support PHP < 8.1 are affected"
+				},
+				"GHSA-2v85-79j8-g549": {
+					"apply": "block",
+					"reason": "nesbot/carbon is a dev dependency for tests; all versions that support PHP < 8.1 are affected"
+				},
+				"GHSA-5m4p-gmwq-gpww": {
+					"apply": "block",
+					"reason": "nesbot/carbon is a dev dependency for tests; all versions that support PHP < 8.1 are affected"
 				}
 			}
 		}
