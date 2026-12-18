@@ -10,11 +10,6 @@ use ReflectionClass;
 interface ClassMetadata
 {
     /**
-     * @return class-string<T>
-     */
-    public function getName();
-
-    /**
      * @return ReflectionClass<covariant T>
      */
     public function getReflectionClass();

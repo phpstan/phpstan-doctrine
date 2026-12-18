@@ -24,6 +24,47 @@ class TypeInferenceTest extends TypeInferenceTestCase
 			yield from $this->gatherAssertTypes(__DIR__ . '/data/repositoryMatching-collection25.php');
 		}
 
+		if (InstalledVersions::satisfies(new VersionParser(), 'doctrine/collections', '>=2.0')) {
+			yield from $this->gatherAssertTypes(__DIR__ . '/data/collectionsSelectable.php');
+		}
+		if (InstalledVersions::satisfies(new VersionParser(), 'doctrine/collections', '>=3.0')) {
+			yield from $this->gatherAssertTypes(__DIR__ . '/data/readableCollectionMatching-collections3.php');
+		}
+
+		yield from $this->gatherAssertTypes(__DIR__ . '/data/persistenceClassMetadata.php');
+		if (InstalledVersions::satisfies(new VersionParser(), 'doctrine/persistence', '>=4.2')) {
+			yield from $this->gatherAssertTypes(__DIR__ . '/data/persistenceClassMetadata-persistence42.php');
+		}
+
+		if (InstalledVersions::satisfies(new VersionParser(), 'doctrine/dbal', '>=4.0')) {
+			yield from $this->gatherAssertTypes(__DIR__ . '/data/dbalConnection-dbal4.php');
+		}
+
+		yield from $this->gatherAssertTypes(__DIR__ . '/data/ormClassMetadata.php');
+		yield from $this->gatherAssertTypes(__DIR__ . '/data/entityManagerStubs.php');
+		yield from $this->gatherAssertTypes(__DIR__ . '/data/paginator.php');
+		yield from $this->gatherAssertTypes(__DIR__ . '/data/repositoryStubs.php');
+		if (!InstalledVersions::satisfies(new VersionParser(), 'doctrine/orm', '>=3.0')) {
+			yield from $this->gatherAssertTypes(__DIR__ . '/data/ormClassMetadata-orm2.php');
+			yield from $this->gatherAssertTypes(__DIR__ . '/data/entityManagerStubs-orm2.php');
+			yield from $this->gatherAssertTypes(__DIR__ . '/data/repositoryStubs-orm2.php');
+		} else {
+			yield from $this->gatherAssertTypes(__DIR__ . '/data/entityManagerStubs-orm3.php');
+			yield from $this->gatherAssertTypes(__DIR__ . '/data/repositoryStubs-orm3.php');
+		}
+
+		if (InstalledVersions::isInstalled('doctrine/mongodb-odm')) {
+			yield from $this->gatherAssertTypes(__DIR__ . '/data/odmStubs.php');
+		}
+
+		if (InstalledVersions::isInstalled('doctrine/doctrine-bundle')) {
+			yield from $this->gatherAssertTypes(__DIR__ . '/data/serviceEntityRepository.php');
+		}
+
+		if (InstalledVersions::isInstalled('doctrine/mongodb-odm-bundle')) {
+			yield from $this->gatherAssertTypes(__DIR__ . '/data/serviceDocumentRepository.php');
+		}
+
 		if (!InstalledVersions::satisfies(new VersionParser(), 'doctrine/orm', '>=3.8')) {
 			return;
 		}

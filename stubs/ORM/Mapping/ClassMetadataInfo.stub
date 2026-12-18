@@ -4,7 +4,6 @@ namespace Doctrine\ORM\Mapping;
 
 use Doctrine\ORM\Id\AbstractIdGenerator;
 use Doctrine\Persistence\Mapping\ClassMetadata;
-use ReflectionClass;
 
 /**
  * @template-covariant T of object
@@ -23,23 +22,6 @@ class ClassMetadataInfo implements ClassMetadata
 	 */
 	public $idGenerator;
 
-	/** @var string|null */
-	public $customRepositoryClassName;
-
-	/**
-     * @param class-string<T> $entityName
-     */
-    public function __construct($entityName)
-    {
-
-    }
-
-    /**
-	 * @param string $assocName
-	 * @return class-string
-	 */
-	public function getAssociationTargetClass($assocName);
-
     /**
 	 * @return T
 	 */
@@ -47,15 +29,5 @@ class ClassMetadataInfo implements ClassMetadata
 	{
 
 	}
-
-	/**
-	 * @return class-string<T>
-	 */
-	public function getName();
-
-	/**
-	 * @return ReflectionClass<covariant T>
-	 */
-	public function getReflectionClass();
 
 }

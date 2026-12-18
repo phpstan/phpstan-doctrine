@@ -2,8 +2,6 @@
 
 namespace Doctrine\ORM;
 
-use Doctrine\Common\Collections\AbstractLazyCollection;
-use Doctrine\Common\Collections\Criteria;
 use Doctrine\Common\Collections\Selectable;
 use Doctrine\Persistence\ObjectRepository;
 
@@ -13,9 +11,6 @@ use Doctrine\Persistence\ObjectRepository;
  */
 class EntityRepository implements ObjectRepository
 {
-
-	/** @var class-string<T> */
-	protected $_entityName;
 
 	/**
 	 * @phpstan-param mixed $id
@@ -49,23 +44,6 @@ class EntityRepository implements ObjectRepository
 	 * @phpstan-impure
 	 */
 	public function findOneBy(array $criteria, ?array $orderBy = null);
-
-	/**
-	 * @phpstan-return class-string<T>
-	 */
-	public function getClassName();
-
-	/**
-	 * @phpstan-return class-string<T>
-	 */
-	protected function getEntityName();
-
-	/**
-	 * @param Criteria $criteria
-	 *
-	 * @phpstan-return AbstractLazyCollection<int, T>&Selectable<int, T>
-	 */
-	public function matching(Criteria $criteria);
 
 	/**
 	 * @param __doctrine-literal-string      $alias

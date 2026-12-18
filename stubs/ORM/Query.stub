@@ -7,6 +7,8 @@ namespace Doctrine\ORM;
  * @template-covariant TResult The type of results returned by this query in HYDRATE_OBJECT mode
  *
  * @extends AbstractQuery<TKey, TResult>
+ *
+ * @final
  */
 final class Query extends AbstractQuery
 {

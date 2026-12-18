@@ -1,0 +1,10 @@
+<?php
+
+namespace Doctrine\ORM;
+
+use Doctrine\ORM\Exception\ORMException;
+
+class OptimisticLockException extends ORMException
+{
+
+}
