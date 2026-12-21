@@ -12,6 +12,7 @@ use PhpParser\Node\Expr\StaticCall;
 use PhpParser\Node\Identifier;
 use PhpParser\Node\Name;
 use PHPStan\Analyser\Scope;
+use PHPStan\Reflection\ClassReflection;
 use PHPStan\Reflection\MethodReflection;
 use PHPStan\Reflection\ParametersAcceptorSelector;
 use PHPStan\Type\ExpressionTypeResolverExtension;
@@ -23,9 +24,16 @@ use function count;
 class ReturnQueryBuilderExpressionTypeResolverExtension implements ExpressionTypeResolverExtension
 {
 
+	private const METHOD_COVERED_ELSEWHERE = 1;
+	private const METHOD_CANNOT_RETURN_QUERY_BUILDER = 2;
+	private const METHOD_CAN_RETURN_QUERY_BUILDER = 3;
+
 	private OtherMethodQueryBuilderParser $otherMethodQueryBuilderParser;
 
 	private ObjectType $queryBuilderObjectType;
+
+	/** @var array<string, self::METHOD_*> */
+	private array $methodKinds = [];
 
 	public function __construct(
 		OtherMethodQueryBuilderParser $otherMethodQueryBuilderParser
@@ -87,19 +95,62 @@ class ReturnQueryBuilderExpressionTypeResolverExtension implements ExpressionTyp
 
 		$methodName = $call->name->name;
 
-		foreach ($callerType->getObjectClassReflections() as $callerClassReflection) {
-			if ($callerClassReflection->is(QueryBuilder::class)) {
-				return null; // covered by QueryBuilderMethodDynamicReturnTypeExtension
+		$callerClassReflections = $callerType->getObjectClassReflections();
+		$canReturnQueryBuilder = count($callerClassReflections) === 0;
+		$scopeCacheKey = $scope->isInClass() ? $scope->getClassReflection()->getCacheKey() : '';
+		foreach ($callerClassReflections as $callerClassReflection) {
+			// the scope decides which method is called when the class has more with the same name
+			$cacheKey = $callerClassReflection->getCacheKey() . '::' . $methodName . '::' . $scopeCacheKey;
+			$methodKind = $this->methodKinds[$cacheKey] ??= $this->getMethodKind($callerClassReflection, $methodName, $scope);
+			if ($methodKind === self::METHOD_COVERED_ELSEWHERE) {
+				return null;
 			}
-			if ($methodName === 'createQueryBuilder' && $callerClassReflection->is(EntityRepository::class)) {
-				return null; // covered by EntityRepositoryCreateQueryBuilderDynamicReturnTypeExtension
+			if ($methodKind !== self::METHOD_CAN_RETURN_QUERY_BUILDER) {
+				continue;
 			}
-			if ($methodName === 'createQueryBuilder' && $callerClassReflection->is(EntityManagerInterface::class)) {
-				return null; // no need to dive there
-			}
+
+			$canReturnQueryBuilder = true;
+		}
+
+		if (!$canReturnQueryBuilder) {
+			return null;
 		}
 
 		return $scope->getMethodReflection($callerType, $methodName);
+	}
+
+	/**
+	 * This extension is asked about every method call of the analysed code, and almost none
+	 * of them returns a QueryBuilder. What the declared return type of a method rules out
+	 * is the same for each call of it, so it is found once instead of resolving the method
+	 * and the types of the arguments of each call.
+	 *
+	 * @return self::METHOD_*
+	 */
+	private function getMethodKind(ClassReflection $callerClassReflection, string $methodName, Scope $scope): int
+	{
+		if ($callerClassReflection->is(QueryBuilder::class)) {
+			return self::METHOD_COVERED_ELSEWHERE; // covered by QueryBuilderMethodDynamicReturnTypeExtension
+		}
+		if ($methodName === 'createQueryBuilder' && $callerClassReflection->is(EntityRepository::class)) {
+			return self::METHOD_COVERED_ELSEWHERE; // covered by EntityRepositoryCreateQueryBuilderDynamicReturnTypeExtension
+		}
+		if ($methodName === 'createQueryBuilder' && $callerClassReflection->is(EntityManagerInterface::class)) {
+			return self::METHOD_COVERED_ELSEWHERE; // no need to dive there
+		}
+
+		if (!$callerClassReflection->hasMethod($methodName)) {
+			return self::METHOD_CAN_RETURN_QUERY_BUILDER; // the type of the caller decides
+		}
+
+		// template types and conditional return types are resolved for each call, which only narrows them
+		foreach ($callerClassReflection->getMethod($methodName, $scope)->getVariants() as $variant) {
+			if (!$this->queryBuilderObjectType->isSuperTypeOf($variant->getReturnType())->no()) {
+				return self::METHOD_CAN_RETURN_QUERY_BUILDER;
+			}
+		}
+
+		return self::METHOD_CANNOT_RETURN_QUERY_BUILDER;
 	}
 
 }
