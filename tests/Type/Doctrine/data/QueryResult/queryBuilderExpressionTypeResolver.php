@@ -71,6 +71,22 @@ class QueryBuilderExpressionTypeResolverTest
 		assertType('Doctrine\\ORM\\QueryBuilder|null', $this->getNullableQueryBuilder($em));
 	}
 
+	public function testQueryBuilderReturnedAsTemplateIsInferred(EntityManagerInterface $em): void
+	{
+		assertType('Doctrine\ORM\Query<null, QueryResult\Entities\Many>', $this->getObjectOfClass($em, QueryBuilder::class)->getQuery());
+	}
+
+	public function testQueryBuilderReturnedConditionallyIsInferred(EntityManagerInterface $em): void
+	{
+		assertType('Doctrine\ORM\Query<null, QueryResult\Entities\Many>', $this->getQueryBuilderIf($em, true)->getQuery());
+		assertType('null', $this->getQueryBuilderIf($em, false));
+	}
+
+	public function testMethodNotReturningQueryBuilderIsNotInferred(EntityManagerInterface $em): void
+	{
+		assertType('int', $this->getManyCount($em));
+	}
+
 	private function adjustQueryBuilderToIndexByInt(QueryBuilder $qb): void
 	{
 		$qb->indexBy('m', 'm.intColumn');
@@ -103,6 +119,41 @@ class QueryBuilderExpressionTypeResolverTest
 		return $em->createQueryBuilder()
 			->select('m')
 			->from(Many::class, 'm');
+	}
+
+	/**
+	 * @template T of object
+	 * @param class-string<T> $class
+	 * @return T
+	 */
+	private function getObjectOfClass(EntityManagerInterface $em, string $class): object
+	{
+		return $em->createQueryBuilder()
+			->select('m')
+			->from(Many::class, 'm');
+	}
+
+	/**
+	 * @return ($build is true ? QueryBuilder : null)
+	 */
+	private function getQueryBuilderIf(EntityManagerInterface $em, bool $build): ?QueryBuilder
+	{
+		if (!$build) {
+			return null;
+		}
+
+		return $em->createQueryBuilder()
+			->select('m')
+			->from(Many::class, 'm');
+	}
+
+	private function getManyCount(EntityManagerInterface $em): int
+	{
+		return count($em->createQueryBuilder()
+			->select('m')
+			->from(Many::class, 'm')
+			->getQuery()
+			->getResult());
 	}
 
 	private function getNullableQueryBuilder(EntityManagerInterface $em): ?QueryBuilder
