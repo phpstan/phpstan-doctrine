@@ -16,6 +16,7 @@ use PHPStan\Reflection\ClassReflection;
 use PHPStan\Reflection\MethodReflection;
 use PHPStan\Reflection\ParametersAcceptorSelector;
 use PHPStan\Type\ExpressionTypeResolverExtension;
+use PHPStan\Type\NeverType;
 use PHPStan\Type\ObjectType;
 use PHPStan\Type\Type;
 use PHPStan\Type\TypeCombinator;
@@ -145,7 +146,8 @@ class ReturnQueryBuilderExpressionTypeResolverExtension implements ExpressionTyp
 
 		// template types and conditional return types are resolved for each call, which only narrows them
 		foreach ($callerClassReflection->getMethod($methodName, $scope)->getVariants() as $variant) {
-			if (!$this->queryBuilderObjectType->isSuperTypeOf($variant->getReturnType())->no()) {
+			// never when no value of the declared return type is a QueryBuilder
+			if (!TypeCombinator::intersect($this->queryBuilderObjectType, $variant->getReturnType()) instanceof NeverType) {
 				return self::METHOD_CAN_RETURN_QUERY_BUILDER;
 			}
 		}
