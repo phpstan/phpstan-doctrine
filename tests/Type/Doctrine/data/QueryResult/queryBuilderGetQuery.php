@@ -50,6 +50,17 @@ class QueryBuilderGetQuery
 		assertType('Doctrine\ORM\Query<null, array{intColumn: int, stringNullColumn: string|null}>', $query);
 	}
 
+	public function testSecondQueryBuilderDoesNotAffectTheFirst(EntityManagerInterface $em): void
+	{
+		$qb = $this->getQueryBuilderMany($em);
+
+		$qb->getEntityManager()->createQueryBuilder()
+			->select('m.intColumn')
+			->from(Many::class, 'm');
+
+		assertType('Doctrine\ORM\Query<null, QueryResult\Entities\Many>', $qb->getQuery());
+	}
+
 	public function testIndexByInfering(EntityManagerInterface $em): void
 	{
 		$query = $em->createQueryBuilder()

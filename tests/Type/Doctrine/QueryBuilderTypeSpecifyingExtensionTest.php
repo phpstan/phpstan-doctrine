@@ -10,6 +10,7 @@ class QueryBuilderTypeSpecifyingExtensionTest extends TypeInferenceTestCase
 	public function dataFileAsserts(): iterable
 	{
 		yield from $this->gatherAssertTypes(__DIR__ . '/data/bug-219.php');
+		yield from $this->gatherAssertTypes(__DIR__ . '/data/bug-841.php');
 	}
 
 	/**

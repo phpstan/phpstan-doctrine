@@ -83,14 +83,12 @@ class QueryBuilderTypeSpecifyingExtension implements MethodTypeSpecifyingExtensi
 			return new SpecifiedTypes([]);
 		}
 
-		$queryBuilderNode = $node;
+		$queryBuilderNode = $node->var;
 		while ($queryBuilderNode instanceof MethodCall) {
 			$queryBuilderNode = $queryBuilderNode->var;
-		}
-
-		// If the variable is not a query builder, there is nothing to specify
-		if (!(new ObjectType(QueryBuilder::class))->isSuperTypeOf($scope->getType($queryBuilderNode))->yes()) {
-			return new SpecifiedTypes([]);
+			if (count(DoctrineTypeUtils::getQueryBuilderTypes($scope->getType($queryBuilderNode))) === 0) {
+				return new SpecifiedTypes([]);
+			}
 		}
 
 		$resultTypes = [];
