@@ -172,7 +172,7 @@ class EntityWithTwoTemplatesRepository
 
 /**
  * @template T of object
- * @template TKey
+ * @template TKey of int|string
  * @extends EntityRepository<T>
  */
 class TwoTemplatesRepository extends EntityRepository
@@ -193,7 +193,10 @@ class UseNonGenericRepository
 		assertType(UnrelatedTemplateRepository::class, $repository);
 		assertType(EntityWithUnrelatedTemplateRepository::class . '|null', $repository->find(1));
 
-		assertType(TwoTemplatesRepository::class, $entityManager->getRepository(EntityWithTwoTemplatesRepository::class));
+		$repository = $entityManager->getRepository(EntityWithTwoTemplatesRepository::class);
+		assertType(TwoTemplatesRepository::class . '<' . EntityWithTwoTemplatesRepository::class . ', mixed>', $repository);
+		assertType(EntityWithTwoTemplatesRepository::class . '|null', $repository->find(1));
+
 		assertType(MyRepository::class . '<' . MyEntity::class . '>', $entityManager->getRepository(MyEntity::class));
 	}
 
