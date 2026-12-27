@@ -63,6 +63,14 @@
 				"GHSA-5m4p-gmwq-gpww": {
 					"apply": "block",
 					"reason": "nesbot/carbon is a dev dependency for tests; all versions that support PHP < 8.1 are affected"
+				},
+				"GHSA-5cvh-686p-h46c": {
+					"apply": "block",
+					"reason": "nesbot/carbon is a dev dependency for tests; all versions that support PHP < 8.1 are affected"
+				},
+				"GHSA-3hfg-7jjg-93f8": {
+					"apply": "block",
+					"reason": "nesbot/carbon is a dev dependency for tests; all versions that support PHP < 8.1 are affected"
 				}
 			}
 		}
