@@ -23,31 +23,16 @@ parameters:
 		- stubs/DocumentRepository.stub
 		- stubs/EntityManager.stub
 		- stubs/EntityManagerDecorator.stub
-		- stubs/EntityManagerInterface.stub
 		- stubs/EntityRepository.stub
-		- stubs/MongoClassMetadataInfo.stub
 
-		- stubs/Persistence/ManagerRegistry.stub
 		- stubs/Persistence/ObjectManager.stub
-		- stubs/Persistence/ObjectManagerDecorator.stub
 		- stubs/Persistence/ObjectRepository.stub
-		- stubs/RepositoryFactory.stub
-		- stubs/Collections/AbstractLazyCollection.stub
 		- stubs/Collections/ArrayCollection.stub
-		- stubs/Collections/Selectable.stub
 		- stubs/ORM/AbstractQuery.stub
 		- stubs/ORM/Exception/ORMException.stub
-		- stubs/ORM/Id/AbstractIdGenerator.stub
-		- stubs/ORM/Mapping/ClassMetadata.stub
-		- stubs/ORM/Mapping/ClassMetadataInfo.stub
-		- stubs/ORM/Mapping/ManyToManyInverseSideMapping.stub
-		- stubs/ORM/Mapping/ManyToManyOwningSideMapping.stub
-		- stubs/ORM/Mapping/ManyToOneAssociationMapping.stub
-		- stubs/ORM/Mapping/OneToManyAssociationMapping.stub
-		- stubs/ORM/Mapping/OneToOneInverseSideMapping.stub
-		- stubs/ORM/Mapping/OneToOneOwningSideMapping.stub
 		- stubs/ORM/NonUniqueResultException.stub
 		- stubs/ORM/NoResultException.stub
+		- stubs/ORM/OptimisticLockException.stub
 		- stubs/ORM/ORMException.stub
 		- stubs/ORM/UnexpectedResultException.stub
 		- stubs/ORM/Query/Expr.stub
@@ -57,9 +42,6 @@ parameters:
 		- stubs/ORM/Query/Expr/Composite.stub
 		- stubs/ORM/Query/Expr/Func.stub
 		- stubs/ORM/Query/Expr/Join.stub
-		- stubs/ORM/Tools/Pagination/Paginator.stub
-		- stubs/Persistence/Mapping/ClassMetadata.stub
-		- stubs/ServiceDocumentRepository.stub
 
 parametersSchema:
 	doctrine: structure([

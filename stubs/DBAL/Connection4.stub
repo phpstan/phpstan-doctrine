@@ -11,6 +11,7 @@ use Throwable;
 /**
  * @phpstan-type WrapperParameterType = string|Type|ParameterType|ArrayParameterType
  * @phpstan-type WrapperParameterTypeArray = array<int<0, max>, WrapperParameterType>|array<string, WrapperParameterType>
+ * @phpstan-consistent-constructor
  */
 class Connection
 {
@@ -39,7 +40,7 @@ class Connection
      * @param list<mixed>|array<string, mixed> $params Statement parameters
      * @param WrapperParameterTypeArray        $types  Parameter types
      *
-     * @return int|string The number of affected rows.
+     * @return int|numeric-string The number of affected rows.
      *
      * @throws Exception
      */

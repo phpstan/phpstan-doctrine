@@ -37,25 +37,9 @@ class DocumentManager implements ObjectManager
 	 * @template T of object
 	 * @phpstan-param class-string<T> $documentName
 	 * @phpstan-param mixed $identifier
-	 * @phpstan-return T
-	 */
-	public function getReference($documentName, $identifier);
-
-	/**
-	 * @template T of object
-	 * @phpstan-param class-string<T> $documentName
-	 * @phpstan-param mixed $identifier
 	 *
 	 * @phpstan-return T
 	 */
 	public function getPartialReference($documentName, $identifier);
-
-	/**
-	 * @template T of object
-	 * @phpstan-param T $entity
-	 * @phpstan-param bool $deep
-	 * @phpstan-return T
-	 */
-	public function copy($entity, $deep = false);
 
 }
