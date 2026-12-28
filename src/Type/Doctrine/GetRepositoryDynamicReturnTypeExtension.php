@@ -19,11 +19,11 @@ use PHPStan\Type\DynamicMethodReturnTypeExtension;
 use PHPStan\Type\ErrorType;
 use PHPStan\Type\Generic\GenericObjectType;
 use PHPStan\Type\Generic\TemplateType;
+use PHPStan\Type\MixedType;
 use PHPStan\Type\ObjectType;
 use PHPStan\Type\ObjectWithoutClassType;
 use PHPStan\Type\Type;
 use PHPStan\Type\TypeCombinator;
-use function array_key_first;
 use function count;
 
 class GetRepositoryDynamicReturnTypeExtension implements DynamicMethodReturnTypeExtension
@@ -114,42 +114,48 @@ class GetRepositoryDynamicReturnTypeExtension implements DynamicMethodReturnType
 				return $this->getDefaultReturnType($scope, $methodCall->getArgs(), $methodReflection, $defaultRepositoryClass);
 			}
 
-			if (!$this->isRepositoryGenericOverObject($repositoryClass)) {
-				$repositoryTypes[] = new ObjectType($repositoryClass);
-				continue;
-			}
-
-			$repositoryTypes[] = new GenericObjectType($repositoryClass, [$classType]);
+			$repositoryTypes[] = $this->getRepositoryType($repositoryClass, $classType);
 		}
 
 		return TypeCombinator::union(...$repositoryTypes);
 	}
 
 	/**
-	 * Whether the repository has a single @template that is passed to ObjectRepository<T>.
+	 * The repository type is generic only when one of its @template tags is passed to ObjectRepository<T>.
+	 * The entity takes the place of that one. Other templates are not known here, they get their default or mixed.
 	 */
-	private function isRepositoryGenericOverObject(string $repositoryClass): bool
+	private function getRepositoryType(string $repositoryClass, Type $entityType): Type
 	{
 		if (!$this->reflectionProvider->hasClass($repositoryClass)) {
-			return true;
+			return new GenericObjectType($repositoryClass, [$entityType]);
 		}
 
 		$classReflection = $this->reflectionProvider->getClass($repositoryClass);
-		$templateTypes = $classReflection->getTemplateTypeMap()->getTypes();
-		if (count($templateTypes) !== 1) {
-			return false;
-		}
-
 		$objectRepository = $classReflection->getAncestorWithClassName(ObjectRepository::class);
 		if ($objectRepository === null) {
-			return false;
+			return new ObjectType($repositoryClass);
 		}
 
 		$objectType = $objectRepository->getActiveTemplateTypeMap()->getType('T');
+		if (
+			!$objectType instanceof TemplateType
+			|| $objectType->getScope()->getClassName() !== $classReflection->getName()
+		) {
+			return new ObjectType($repositoryClass);
+		}
 
-		return $objectType instanceof TemplateType
-			&& $objectType->getScope()->getClassName() === $classReflection->getName()
-			&& $objectType->getName() === array_key_first($templateTypes);
+		$types = [];
+		foreach ($classReflection->getTemplateTypeMap()->getTypes() as $name => $templateType) {
+			if ($name === $objectType->getName()) {
+				$types[] = $entityType;
+				continue;
+			}
+
+			$default = $templateType instanceof TemplateType ? $templateType->getDefault() : null;
+			$types[] = $default ?? new MixedType();
+		}
+
+		return new GenericObjectType($repositoryClass, $types);
 	}
 
 	/**
